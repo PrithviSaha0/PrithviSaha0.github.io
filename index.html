@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prithvi Saha — Environmental Systems Engineer</title>
+<meta name="description" content="Environmental systems engineer and researcher working at the intersection of water quality, climate transparency, and energy transition.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#03282a;
+    --panel:#0a3a3a;
+    --panel-2:#072f30;
+    --line:#1c5050;
+    --line-soft:#164545;
+    --ink:#f0f5f3;
+    --jade:#7fd4b3;
+    --jade-dim:#5ba88c;
+    --emerald:#13b58c;
+    --teal-lt:#8fe0d4;
+    --sand:#ece396;
+    --sand-dim:#c9c277;
+    --display:"Fraunces",Georgia,serif;
+    --body:"Inter",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --maxw:1080px;
+    --r:18px;
+    --r-sm:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--ground);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--emerald);color:var(--ground)}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  .eyebrow{
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--teal-lt);
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--teal-lt);display:inline-block}
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(3,40,42,.66);backdrop-filter:blur(12px);
+    border-bottom:1px solid transparent;transition:border-color .3s ease;
+  }
+  header.nav.scrolled{border-bottom-color:var(--line-soft)}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:16px 28px;
+    display:flex;align-items:center;justify-content:space-between}
+  .brand{font-family:var(--mono);font-size:.82rem;letter-spacing:.04em;color:var(--ink)}
+  .brand b{color:var(--teal-lt);font-weight:500}
+  .nav-links{display:flex;gap:30px}
+  .nav-links a{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--jade);transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:999px;
+    color:var(--ink);font-family:var(--mono);font-size:.72rem;padding:7px 14px;cursor:pointer}
+  @media(max-width:680px){
+    .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
+      background:var(--panel);border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .3s ease}
+    .nav-links.open{max-height:320px}
+    .nav-links a{padding:16px 28px;border-top:1px solid var(--line-soft)}
+    .nav-toggle{display:block}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px}
+  #waves{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .hero-grad{position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:
+      radial-gradient(130% 90% at 80% 18%,rgba(236,227,150,.10),transparent 55%),
+      linear-gradient(90deg,var(--ground) 0%,rgba(3,40,42,.30) 46%,transparent 72%);
+  }
+  .hero .wrap{position:relative;z-index:2;width:100%}
+  .hero-id{font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;color:var(--jade);
+    max-width:32ch;margin-bottom:26px;line-height:1.5}
+  .hero-id .acc{color:var(--teal-lt)}
+  h1.name{font-family:var(--display);font-weight:400;
+    font-size:clamp(3.1rem,9vw,6.4rem);line-height:.95;letter-spacing:-.02em;margin-bottom:30px}
+  h1.name .last{color:var(--teal-lt);font-style:italic;font-weight:500}
+  .hero-bio{max-width:50ch;color:var(--ink);opacity:.9;font-size:1.05rem;margin-bottom:38px}
+  .hero-links{display:flex;gap:14px;flex-wrap:wrap}
+  .hlink{font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;
+    padding:12px 22px;border:1px solid var(--line);border-radius:999px;color:var(--ink);
+    display:inline-flex;align-items:center;gap:9px;
+    transition:border-color .2s,color .2s,background .2s,transform .2s}
+  .hlink:hover{border-color:var(--teal-lt);color:var(--teal-lt);transform:translateY(-2px)}
+  .hlink.solid{background:var(--emerald);color:var(--ground);border-color:var(--emerald);font-weight:500}
+  .hlink.solid:hover{background:var(--jade);border-color:var(--jade);color:var(--ground)}
+  .hlink .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+  .hero-readout{position:absolute;right:28px;bottom:34px;z-index:2;
+    font-family:var(--mono);font-size:.68rem;color:var(--jade-dim);
+    letter-spacing:.08em;text-align:right;line-height:1.9}
+  .hero-readout b{color:var(--teal-lt);font-weight:500}
+  @media(max-width:680px){.hero-readout{display:none}}
+
+  /* ---------- section frame ---------- */
+  section{position:relative;padding:96px 0;border-top:1px solid var(--line-soft)}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;
+    gap:20px;margin-bottom:54px;flex-wrap:wrap}
+  .sec-head h2{font-family:var(--display);font-weight:400;
+    font-size:clamp(1.9rem,4.5vw,2.9rem);letter-spacing:-.01em;line-height:1.05}
+  .sec-no{font-family:var(--mono);font-size:.72rem;color:var(--jade-dim);letter-spacing:.18em}
+
+  /* ---------- research timeline ---------- */
+  .timeline{position:relative}
+  .tl-item{display:grid;grid-template-columns:160px 1fr;gap:34px;
+    padding:30px 0;border-top:1px solid var(--line-soft)}
+  .tl-item:first-child{border-top:none}
+  .tl-when{font-family:var(--mono);font-size:.76rem;color:var(--teal-lt);letter-spacing:.04em;padding-top:5px}
+  .tl-where{font-family:var(--mono);font-size:.72rem;color:var(--jade-dim);margin-top:8px;letter-spacing:.02em}
+  .tl-role{font-family:var(--display);font-size:1.4rem;font-weight:500;margin-bottom:3px}
+  .tl-org{color:var(--jade);font-size:.92rem;margin-bottom:14px}
+  .tl-desc{opacity:.88;font-size:.96rem;max-width:62ch;margin-bottom:16px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;color:var(--jade);
+    padding:5px 12px;border:1px solid var(--line);border-radius:999px}
+  @media(max-width:680px){.tl-item{grid-template-columns:1fr;gap:10px}.tl-when{padding-top:0}}
+
+  /* ---------- projects ---------- */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+  .filter-btn{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;
+    background:none;border:1px solid var(--line);border-radius:999px;color:var(--jade);
+    padding:8px 16px;cursor:pointer;transition:all .2s;text-transform:uppercase}
+  .filter-btn:hover{color:var(--ink);border-color:var(--jade-dim)}
+  .filter-btn.active{background:var(--emerald);color:var(--ground);border-color:var(--emerald)}
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .proj{background:linear-gradient(160deg,var(--panel),var(--panel-2));
+    border:1px solid var(--line-soft);border-radius:var(--r);
+    padding:28px 26px 24px;display:flex;flex-direction:column;
+    transition:border-color .25s,transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+  .proj::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--emerald),var(--jade),transparent);
+    transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+  .proj:hover{border-color:var(--jade-dim);transform:translateY(-4px);
+    box-shadow:0 18px 40px -24px rgba(0,0,0,.7)}
+  .proj:hover::before{transform:scaleX(1)}
+  .proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:14px}
+  .proj-title{font-family:var(--display);font-size:1.25rem;font-weight:500;line-height:1.2}
+  .status{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+    padding:5px 11px;border-radius:999px;white-space:nowrap;border:1px solid;flex-shrink:0}
+  .status.progress{color:var(--teal-lt);border-color:rgba(143,224,212,.4);background:rgba(143,224,212,.06)}
+  .status.planned{color:var(--sand);border-color:rgba(236,227,150,.35);background:rgba(236,227,150,.05)}
+  .proj-desc{opacity:.85;font-size:.9rem;margin-bottom:18px;flex-grow:1}
+  .proj .tags{margin-bottom:18px}
+  .proj-link{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--jade);
+    display:inline-flex;align-items:center;gap:8px;transition:color .2s;align-self:flex-start}
+  .proj-link:hover{color:var(--teal-lt)}
+  .proj-link svg{width:14px;height:14px}
+
+  /* ---------- skills ---------- */
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:16px}
+  .skill-cell{padding:26px 24px;background:linear-gradient(160deg,var(--panel),var(--panel-2));
+    border:1px solid var(--line-soft);border-radius:var(--r)}
+  .skill-cell h3{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--teal-lt);margin-bottom:16px}
+  .skill-cell ul{list-style:none}
+  .skill-cell li{font-size:.9rem;opacity:.88;padding:4px 0}
+  .skill-cell li::before{content:"~  ";color:var(--jade-dim)}
+
+  /* ---------- education ---------- */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .edu-card{background:linear-gradient(160deg,var(--panel),var(--panel-2));
+    border:1px solid var(--line-soft);border-radius:var(--r);padding:30px 28px}
+  .edu-degree{font-family:var(--display);font-size:1.6rem;font-weight:500;margin-bottom:6px}
+  .edu-sub{color:var(--jade);font-size:.95rem;margin-bottom:8px}
+  .edu-meta{font-family:var(--mono);font-size:.8rem;color:var(--teal-lt);letter-spacing:.03em}
+  .edu-course-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--jade-dim);margin-bottom:14px}
+  .course-list{display:flex;flex-wrap:wrap;gap:8px}
+  @media(max-width:680px){.edu{grid-template-columns:1fr;gap:20px}}
+
+  /* ---------- contact ---------- */
+  .contact-inner{text-align:center;padding:30px 0}
+  .contact-inner h2{font-family:var(--display);font-weight:400;
+    font-size:clamp(2rem,6vw,3.4rem);margin-bottom:22px;letter-spacing:-.01em}
+  .contact-inner h2 .acc{color:var(--teal-lt);font-style:italic}
+  .contact-line{max-width:46ch;margin:0 auto 36px;opacity:.85}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  footer{border-top:1px solid var(--line-soft);padding:30px 0}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+    font-family:var(--mono);font-size:.72rem;color:var(--jade-dim);letter-spacing:.04em}
+  .foot-inner b{color:var(--jade);font-weight:400}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">P<b>·</b>SAHA <span style="color:var(--jade-dim)">/ ESE</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">MENU</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+<a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <canvas id="waves" aria-hidden="true"></canvas>
+  <div class="hero-grad"></div>
+  <div class="wrap">
+    <p class="hero-id">Environmental systems engineer &amp; researcher working at the intersection of <span class="acc">water quality</span>, <span class="acc">climate transparency</span>, and <span class="acc">energy transition</span>.</p>
+    <h1 class="name">Prithvi <span class="last">Saha</span></h1>
+    <p class="hero-bio">I am an Environmental Systems Engineering student at Penn State researching groundwater quality, greenhouse gas emissions transparency, and energy transition. My work connects field and laboratory methods with quantitative data analysis across environmental consulting, water resources, and climate research.</p>
+    <div class="hero-links">
+      <a class="hlink solid" href="#projects"><span class="dot"></span>View Work</a>
+      <a class="hlink" href="https://github.com/PrithviSaha0" target="_blank" rel="noopener">GitHub</a>
+      <a class="hlink" href="https://www.linkedin.com/in/prithvi-saha-5a46b4250/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="hlink" href="mailto:Prithvi_Saha@psu.edu">Email</a>
+    </div>
+  </div>
+  <div class="hero-readout" id="readout">
+        WATER&nbsp;·&nbsp;CLIMATE&nbsp;·&nbsp;ENERGY
+  </div>
+</section>
+
+<!-- ===================== RESEARCH ===================== -->
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2><span class="eyebrow">Research Experience</span></h2>
+      <span class="sec-no">01 / FIELD &amp; DATA</span>
+    </div>
+    <div class="timeline">
+
+      <div class="tl-item reveal">
+        <div>
+          <div class="tl-when">May 2026 — Present</div>
+          <div class="tl-where">University Park, PA</div>
+        </div>
+        <div>
+          <div class="tl-role">Undergraduate Research Assistant</div>
+          <div class="tl-org">Department of Agricultural &amp; Biological Engineering, Penn State · Water Quality Management (WaQuM) Lab, Dr. Femeena Pandara Valappil</div>
+          <p class="tl-desc">Statistical groundwater quality analysis of a 120-well private well dataset across Pennsylvania. Applied Spearman rank correlation with Benjamini-Hochberg FDR correction, Kendall's tau for censored parameters, and ArcGIS Pro spatial analysis using USDA NASS landusage Data Layer rasters. Investigating road salt chloride contamination pathways through road density raster analysis with PennDOT and PASDA geospatial data.</p>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">ArcGIS Pro</span><span class="tag">Minitab</span><span class="tag">R</span><span class="tag">Groundwater</span><span class="tag">Statistical Analysis</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div>
+          <div class="tl-when">Oct 2025 — Present</div>
+          <div class="tl-where">University Park, PA</div>
+        </div>
+        <div>
+          <div class="tl-role">Research Intern</div>
+          <div class="tl-org">Institute of Energy &amp; the Environment (IEE) — Climate Consortium, Penn State</div>
+          <p class="tl-desc">Built a comparative database of corporate GHG emissions disclosures (Scopes 1, 2, 3) from sustainability reports across Pennsylvania employers. Developed tracking methodologies for emissions disclosure monitoring and structured qualitative climate adaptation research into analyzable datasets.</p>
+          <div class="tags">
+            <span class="tag">GHG Accounting</span><span class="tag">Python</span><span class="tag">Excel</span><span class="tag">Climate Policy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div>
+          <div class="tl-when">May — Aug 2024</div>
+          <div class="tl-where">New Delhi, India</div>
+        </div>
+        <div>
+          <div class="tl-role">Research &amp; Analysis Intern</div>
+          <div class="tl-org">Central Pollution Control Board (CPCB), India</div>
+          <p class="tl-desc">Multi-site water quality monitoring along the Ganges River. Operated and calibrated electrochemical sensors, pH meters, and IoT monitoring devices. Processed environmental datasets in Python and Excel into integrated reports for the project database.</p>
+          <div class="tags">
+            <span class="tag">Field Sampling</span><span class="tag">Water Quality</span><span class="tag">Python</span><span class="tag">Environmental Monitoring</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div>
+          <div class="tl-when">May — Aug 2023</div>
+          <div class="tl-where">Himachal Pradesh, India</div>
+        </div>
+        <div>
+          <div class="tl-role">Data Management &amp; Research Intern</div>
+          <div class="tl-org">HTC &amp; Riverwilds Consulting, India</div>
+          <p class="tl-desc">Environmental impact assessment (EIA) of adventure tourism infrastructure supporting an Asian Development Bank (ADB) sanctioned Detailed Project Report (DPR). Analyzed environmental datasets and prepared technical reports for government stakeholders.</p>
+          <div class="tags">
+            <span class="tag">EIA</span><span class="tag">ADB</span><span class="tag">Excel</span><span class="tag">Python</span><span class="tag">Technical Reporting</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROJECTS ===================== -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2><span class="eyebrow">Projects</span></h2>
+      <span class="sec-no">02 / QUANTITATIVE WORK</span>
+    </div>
+
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="water">Water</button>
+      <button class="filter-btn" data-filter="climate">Climate</button>
+      <button class="filter-btn" data-filter="energy">Energy</button>
+    </div>
+
+    <div class="proj-grid">
+
+      <article class="proj reveal" data-cat="water">
+        <div class="proj-top">
+          <div class="proj-title">PA Groundwater Analysis (To be published)</div>
+          <span class="status progress">In Progress</span>
+        </div>
+        <p class="proj-desc">Statistical analysis of 9 water quality parameters (Total Dissolved Solids, Cl, Cu, Ba, NO<sub>3</sub>, SO<sub>4</sub>, pH, Coliform and E.Coli) to identify groundwater contamination trends in 120 private wells across Pennsylvania. The research investigates associations between land use, geology, well construction features, soil permeability, road network density, and groundwater chemistry using Spearman correlation, BH-FDR correction, and ArcGIS Pro spatial analysis.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">R</span><span class="tag">ArcGIS Pro</span><span class="tag">Minitab</span><span class="tag">Hydrogeology</span><span class="tag">Open Data</span>
+        </div>
+        <a class="proj-link" href="https://github.com/PrithviSaha0" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View Repository
+        </a>
+      </article>
+
+      <article class="proj reveal" data-cat="climate">
+        <div class="proj-top">
+          <div class="proj-title">PA Corporate GHG Emissions Database</div>
+          <span class="status progress">Completed</span>
+        </div>
+        <p class="proj-desc">Comparative database of Scope 1, 2, and 3 greenhouse gas emissions disclosures from major Pennsylvania employers, built from public sustainability reports. Includes tracking methodology for disclosure completeness and year-over-year trend analysis.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Excel</span><span class="tag">GHG Accounting</span><span class="tag">Climate Transparency</span>
+        </div>
+        <a class="proj-link" href="https://github.com/PrithviSaha0" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View Repository
+        </a>
+      </article>
+
+      <article class="proj reveal" data-cat="All">
+        <div class="proj-top">
+          <div class="proj-title">Recovering neodymium oxide from discarded hard disk drives</div>
+          <span class="status planned">Completed</span>
+        </div>
+        <p class="proj-desc">Discarded hard disk drives (HDDs) contain neodymium–iron–boron (NdFeB) permanent magnets that are a concentrated source of rare earth elements (REEs). This report proposes a hydrometallurgical process for recovering neodymium, praseodymium and dysprosium from end-of-life desktop HDDs. The process consists of dismantling, thermal demagnetization, hydrochloric acid leaching, filtration, selective oxalate precipitation and calcination.</p>
+        <div class="tags">
+          <span class="tag">Research methods</span><span class="tag">flowsheet generation</span><span class="tag">Flowsheet economics</span><span class="tag">Excel</span>
+        </div>
+        <a class="proj-link" href="https://github.com/PrithviSaha0" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View Repository
+        </a>
+      </article>
+
+      <article class="proj reveal" data-cat="All">
+        <div class="proj-top">
+          <div class="proj-title">Cavendish Mill
+Metallurgical Performance Plant Audit
+</div>
+          <span class="status planned">Completed</span>
+        </div>
+        <p class="proj-desc">Creating an audit framework of sampling techniques and analysis for  fluorite losses in published circuits using crushing and washing, Dynawhirlpool dense-media separation (DMS), grinding and classification, sequential flotation, and concentrate dewatering to increase the recovery of fluorite into a saleable acid-grade concentrate without compromising its purity.</p>
+        <div class="tags">
+          <span class="tag">Excel</span><span class="tag">Mineral Processing</span><span class="tag">Processing Plant Economics</span><span class="tag">Audit methodologies</span>
+        </div>
+        <a class="proj-link" href="https://github.com/PrithviSaha0" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View Repository
+        </a>
+      </article>
+
+      <article class="proj reveal" data-cat="All">
+        <div class="proj-top">
+          <div class="proj-title">Process Modeling and Nitrogen Removal Analysis
+</div>
+          <span class="status planned">Completed</span>
+        </div>
+        <p class="proj-desc">Built a BioWin model of a wastewater treatment plant, the Capital Region Water Advanced Wastewater Treatment Facility (AWTF) in Harrisburg, PA. Created a framework and analyzed a simplified baseline model of the plant. The modelw as then used to study temperature, energy, and carbon management, and check how well the model represents the real plant and its Chesapeake Bay nitrogen cap.</p>
+        <div class="tags">
+          <span class="tag">BioWin</span><span class="tag">SuperPro</span><span class="tag">BNR Modeling</span><span class="tag">Process simulation</span><span class="tag">System Optimization</span>
+        </div>
+        <a class="proj-link" href="https://github.com/PrithviSaha0" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View Repository
+        </a>
+      </article>
+
+<article class="proj reveal" data-cat="All">
+        <div class="proj-top">
+          <div class="proj-title">East Palestine Train Derailment Hazard Analysis
+</div>
+          <span class="status planned">Completed</span>
+        </div>
+        <p class="proj-desc">Project investigates specific consideration of the chemical, physical, biological, and safety hazards associated with the incident as well as possible adverse health effects. Analysis of all exposure sources and pathways, review of control strategies to protect workers, public, and property owners, including any applicable regulations including risk and alternative fire and explosion control scenarios (BLEVE v/s controlled burn) using appropriate dispersion modeling and mapping software.</p>
+        <div class="tags">
+          <span class="tag">MARPLOT</span><span class="tag">ALOHA</span><span class="tag">ArcGIS Pro</span><span class="tag">Hazard Mitigation</span><span class="tag">Environmental Health & Safety</span>
+        </div>
+        <a class="proj-link" href="https://github.com/PrithviSaha0" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View Repository
+        </a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2><span class="eyebrow">Capabilities</span></h2>
+      <span class="sec-no">03 / METHODS</span>
+    </div>
+    <div class="skill-grid reveal">
+      <div class="skill-cell">
+        <h3>Software &amp; Computing</h3>
+        <ul><li>Python</li><li>R</li><li>ArcGIS Pro</li><li>Excel</li><li>Minitab</li><li>AutoCAD</li><li>MATLAB</li><li>MARPLOT</li><li>ALOHA</li><li>BioWin</li><li>SuperPro</li><li>CAMEO Suite</li><li>Microsoft Suite</li></ul>
+      </div>
+      <div class="skill-cell">
+        <h3>Laboratory &amp; Field</h3>
+        <ul><li>Water sampling</li><li>Soil sampling &amp; analysis</li><li>Electrochemical sensor calibration</li><li>pH instrumentation</li><li>IoT monitoring</li><li>Soil washing</li><li>Pressure filteration</li><li>Particle size analysis - Spectroscopy</li><li>Adsorption isotherm experiments</li><li>Air pollutant and particulate sampling</li><li>DO nutrient analysis</li><li>Chain-of-custody protocols</li></ul>
+      </div>
+      <div class="skill-cell">
+        <h3>Statistical Methods</h3>
+        <ul><li>Spearman correlation</li><li>Pearson correlation</li><li>Kendall's tau</li><li>BH-FDR correction</li><li>Mann-Whitney U test</li><li>Kruskal-Wallis test</li><li>K-medioids</li><li>ANOVA test</li><li>Fisher's exact test</li><li>Bootstrap tests</li><li>Point-Biserial correlation</li><li>Hypothesis Testing</li><li>Regression analysis</li><li>Spatial analysis</li></ul>
+      </div>
+      <div class="skill-cell">
+        <h3>Domain Knowledge</h3>
+        <ul><li>Groundwater quality sampling</li><li>Water chemistry</li><li>Censored data handling</li><li>Non-parametric statistics</li><li>ArcGIS Pro spatial analysis</li><li>Hydrological contaminant transport</li><li>EPA testing protocols</li><li>Mineral processing unit operations</li><li>Hydrometallurgical extraction</li><li>Critical mineral supply chains</li><li>Aquifer characterization</li><li>Soil mineralogy and geomorphology</li><li>Energy markets & ESG frameworks</li><li>Epidemiological measures & Dose-response analysis</li><li>OSHA laboratory safety</li><li>GHG emissions accounting (Scopes 1,2,3)</li></ul>
+      </div>
+      <div class="skill-cell">
+        <h3>Languages</h3>
+        <ul><li>English (proficient)</li><li>Hindi (proficient)</li><li>Spanish (conversational)</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EDUCATION ===================== -->
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2><span class="eyebrow">Education</span></h2>
+      <span class="sec-no">04 / PENN STATE</span>
+    </div>
+    <div class="edu reveal">
+      <div class="edu-card">
+        <div class="edu-degree">Penn State University Park</div>
+        <div class="edu-sub">B.S. Environmental Systems Engineering<br>Minor 1: Energy Business and Finance<br>Minor 2: Watersheds & Water Resources</div>
+        <div class="edu-meta">Graduating May 2027</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-course-label">Relevant Coursework</div>
+        <div class="course-list">
+          <span class="tag">Hydrogeology</span><span class="tag">Industrial Hygiene</span><span class="tag">Environmental Systems Engineering Laboratory</span><span class="tag">Fluid Mechanics</span><span class="tag">Thermodynamics</span><span class="tag">Advanced Statistics &amp; Probability</span><span class="tag">Organic Chemistry</span><span class="tag">Mineral Processing</span><span class="tag">Geosciences</span><span class="tag">Microbiology</span><span class="tag">Geo-resource Evaluation</span><span class="tag">Microeconomics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CERTIFICATIONS ===================== -->
+<section id="certifications">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2><span class="eyebrow">Certifications</span></h2>
+      <span class="sec-no">05 / CREDENTIALS</span>
+    </div>
+    <div class="proj-grid">
+
+
+      <article class="proj reveal">
+        <div class="proj-top">
+          <div class="proj-title">EHS Lab & Safety Training</div>
+        </div>
+        <p class="proj-desc">Completed the foundational safety onboarding required by Environmental Health and Safety (EHS) and Lab compliance.</p>
+        <div class="tags">
+          <span class="tag">LRN - Penn State</span><span class="tag">Completed</span>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-top">
+          <div class="proj-title">Energy, Earth &amp; Environment</div>
+        </div>
+        <p class="proj-desc">Coursework on the links between energy systems, earth processes, and environmental impact — directly aligned with my research focus.</p>
+        <div class="tags">
+          <span class="tag">Coursera</span><span class="tag">University of Illinois</span><span class="tag">Completed</span>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-top">
+          <div class="proj-title">Google Data Analytics</div>
+        </div>
+        <p class="proj-desc">Professional certificate covering the full analytics workflow: data cleaning, analysis, and visualization across spreadsheets, SQL, and R.</p>
+        <div class="tags">
+          <span class="tag">Google</span><span class="tag">Coursera</span><span class="tag">In Progress</span>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-top">
+          <div class="proj-title">GitHub Foundations</div>
+        </div>
+        <p class="proj-desc">Certification in core Git and GitHub workflows — repositories, branching, collaboration, and version control fundamentals.</p>
+        <div class="tags">
+          <span class="tag">GitHub</span><span class="tag">In Progress</span>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-top">
+          <div class="proj-title">Google AI Essentials</div>
+        </div>
+        <p class="proj-desc">Practical foundations in applying generative AI tools to research and analytical work.</p>
+        <div class="tags">
+          <span class="tag">Google</span><span class="tag">Coursera</span><span class="tag">In Progress</span>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-top">
+          <div class="proj-title">Basic Mountaineering Course</div>
+        </div>
+        <p class="proj-desc">Intensive field training in high-altitude terrain, rock and ice craft, and safety — preparation for demanding environmental fieldwork in remote settings.</p>
+        <div class="tags">
+          <span class="tag">ABVIMAS, India</span><span class="tag">Completed</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact">
+  <div class="wrap contact-inner reveal">
+    <h2>Let's <span class="acc">work together</span>.</h2>
+    <p class="contact-line">Available for summer 2027 internships, jobs and research positions in environmental consulting, water resources, and environmental research.</p>
+    <div class="contact-links">
+      <a class="hlink solid" href="mailto:Prithvi_Saha@psu.edu"><span class="dot"></span>Prithvi_Saha@psu.edu</a>
+      <a class="hlink" href="https://github.com/PrithviSaha0" target="_blank" rel="noopener">GitHub</a>
+      <a class="hlink" href="https://www.linkedin.com/in/prithvi-saha-5a46b4250/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© 2026 <b>Prithvi Saha</b> · University Park, PA</span>
+    <span>Built as a single static file · Hosted on GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>20)nav.classList.add('scrolled');else nav.classList.remove('scrolled');
+  },{passive:true});
+
+  var tgl=document.getElementById('navToggle'),links=document.getElementById('navLinks');
+  tgl.addEventListener('click',function(){
+    var open=links.classList.toggle('open');
+    tgl.setAttribute('aria-expanded',open);
+    tgl.textContent=open?'CLOSE':'MENU';
+  });
+  links.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){links.classList.remove('open');tgl.textContent='MENU';tgl.setAttribute('aria-expanded',false);});
+  });
+
+  var btns=document.querySelectorAll('.filter-btn'),projs=document.querySelectorAll('.proj');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      var f=b.getAttribute('data-filter');
+      projs.forEach(function(p){
+        var show=(f==='all'||p.getAttribute('data-cat')===f);
+        p.style.display=show?'flex':'none';
+      });
+    });
+  });
+
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
+
+/* =========================================================
+     SIGNATURE: topographic contour field.
+     Layered sine-based fBm (fractal Brownian motion) terrain
+     produces organic, winding, non-circular contour lines that
+     fill the whole canvas -- matching the reference topo look.
+     Speed   -> SPEED (lower = slower morph).
+     Density -> LEVELS (more = closer lines).
+     ========================================================= */
+  var cv=document.getElementById('waves');
+  if(!cv) return;
+  var ctx=cv.getContext('2d'),W,H,DPR,t0=performance.now();
+  var reduceMotion=reduce;
+
+  var SPEED  = 0.000010;
+  var LEVELS = 34;
+  var STEP   = 6;
+  var COL_DIM = 'rgba(100,195,170,0.22)';
+  var COL_IDX = 'rgba(63,208,201,0.92)';
+  var IDX_N   = 5;
+
+  function elev(u,v,t){
+    var e=0, amp=1.0, tot=0;
+    var wu = u + 0.28*Math.sin(3.1*v + t*0.4);
+    var wv = v + 0.28*Math.cos(2.7*u - t*0.3);
+    var oct=[
+      {fx:2.1, fy:1.7, ft:0.50, ph:0.00},
+      {fx:3.7, fy:2.9, ft:0.80, ph:1.30},
+      {fx:5.3, fy:4.1, ft:1.20, ph:2.60},
+      {fx:7.1, fy:6.3, ft:1.80, ph:0.90},
+      {fx:9.7, fy:8.5, ft:2.40, ph:4.10},
+      {fx:13.0,fy:11.0,ft:3.20, ph:2.20}
+    ];
+    for(var i=0;i<oct.length;i++){
+      var o=oct[i];
+      e   += amp*(Math.sin(wu*o.fx + wv*o.fy + t*o.ft + o.ph)
+                + Math.cos(wu*o.fy - wv*o.fx + t*o.ft*0.7 + o.ph+1.1))*0.5;
+      tot += amp; amp*=0.52;
+    }
+    return e/tot;
+  }
+
+  function lerp(va,vb,xa,xb,thr){
+    var tt=(thr-va)/(vb-va); return xa+(xb-xa)*tt;
+  }
+
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=cv.clientWidth; H=cv.clientHeight;
+    cv.width=W*DPR; cv.height=H*DPR;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+
+  function frame(now){
+    var t=reduceMotion?0:(now-t0)*SPEED;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='rgba(3,40,42,1)'; ctx.fillRect(0,0,W,H);
+
+    var cols=Math.ceil(W/STEP)+1, rows=Math.ceil(H/STEP)+1;
+    var grid=new Float32Array(cols*rows);
+    for(var j=0;j<rows;j++)
+      for(var i=0;i<cols;i++)
+        grid[j*cols+i]=elev(i/cols, j/rows, t);
+
+    var mn=9,mx=-9;
+    for(var k=0;k<grid.length;k++){
+      if(grid[k]<mn)mn=grid[k];
+      if(grid[k]>mx)mx=grid[k];
+    }
+    var range=(mx-mn)||1;
+
+    for(var L=1;L<=LEVELS;L++){
+      var thr=mn+range*(L/(LEVELS+1));
+      var isIdx=(L%IDX_N===0);
+      ctx.strokeStyle=isIdx?COL_IDX:COL_DIM;
+      ctx.lineWidth=isIdx?1.8:0.8;
+      if(isIdx){ctx.shadowColor='rgba(63,208,201,0.50)';ctx.shadowBlur=6;}
+      else ctx.shadowBlur=0;
+      ctx.beginPath();
+      for(var r=0;r<rows-1;r++){
+        for(var c=0;c<cols-1;c++){
+          var x0=c*STEP,y0=r*STEP,x1=x0+STEP,y1=y0+STEP;
+          var A=grid[r*cols+c],   B=grid[r*cols+c+1];
+          var C=grid[(r+1)*cols+c+1], D=grid[(r+1)*cols+c];
+          if(x0<W*0.08 && Math.random()>(x0/(W*0.08))) continue;
+          var idx=(A>thr?1:0)|(B>thr?2:0)|(C>thr?4:0)|(D>thr?8:0);
+          if(idx===0||idx===15) continue;
+          var eT={x:lerp(A,B,x0,x1,thr),y:y0};
+          var eR={x:x1, y:lerp(B,C,y0,y1,thr)};
+          var eB={x:lerp(D,C,x0,x1,thr),y:y1};
+          var eL={x:x0, y:lerp(A,D,y0,y1,thr)};
+          var s1=null,s2=null;
+          switch(idx){
+            case 1:case 14:s1=[eL,eT];break;
+            case 2:case 13:s1=[eT,eR];break;
+            case 3:case 12:s1=[eL,eR];break;
+            case 4:case 11:s1=[eR,eB];break;
+            case 5: s1=[eL,eT];s2=[eR,eB];break;
+            case 6:case 9: s1=[eT,eB];break;
+            case 7:case 8: s1=[eL,eB];break;
+            case 10:s1=[eT,eR];s2=[eL,eB];break;
+          }
+          if(s1){ctx.moveTo(s1[0].x,s1[0].y);ctx.lineTo(s1[1].x,s1[1].y);}
+          if(s2){ctx.moveTo(s2[0].x,s2[0].y);ctx.lineTo(s2[1].x,s2[1].y);}
+        }
+      }
+      ctx.stroke();
+    }
+    ctx.shadowBlur=0;
+
+    var vg=ctx.createLinearGradient(0,0,W*0.16,0);
+    vg.addColorStop(0,'rgba(3,40,42,0.75)');
+    vg.addColorStop(1,'rgba(3,40,42,0)');
+    ctx.fillStyle=vg; ctx.fillRect(0,0,W*0.16,H);
+
+    if(!reduceMotion) requestAnimationFrame(frame);
+  }
+
+  resize();
+  requestAnimationFrame(frame);
+  var rt;
+  window.addEventListener('resize',function(){
+    clearTimeout(rt);
+    rt=setTimeout(function(){resize();if(reduceMotion)requestAnimationFrame(frame);},160);
+  });
+})();
+</script>
+</body>
+</html>
